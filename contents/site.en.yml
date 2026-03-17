@@ -1,0 +1,26 @@
+title: "Yang Shuo · Resume"
+brand: "Yang Shuo"
+intro:
+  name: "Yang Shuo"
+  meta: "Recommendation Systems · Backend · Beijing"
+
+projects:
+  - title: "Ranking Feature Extraction Operatorization"
+    desc: "Operatorized 371 features, test coverage to 80.79%, foundation for online/offline unification."
+    detail: "projects/feature-operator.html"
+  - title: "Unified Recommendation Service PredictServer"
+    desc: "Designed and built unified rec service; 5 scenarios fully onboarded, feature diff <0.1%, iteration +80%."
+    detail: "projects/predict-server.html"
+  - title: "Real-time Plaintext Sample Stream & FeatureMaker"
+    desc: "4 scenarios, 6 algo teams onboarded; feature iteration without data accumulation, +70% efficiency."
+    detail: "projects/sample-stream.html"
+  - title: "Cost Optimization"
+    desc: "Performance tuning, storage compression, experiment flow changes; >4600 cores and >80T/day storage saved."
+    detail: "projects/cost-optimization.html"
+
+contact:
+  email: "yangshuorex@foxmail.com"
+  phone: "18301520798"
+  github: "https://github.com/YoungAndSure"
+
+footer: "© Yang Shuo 2026"

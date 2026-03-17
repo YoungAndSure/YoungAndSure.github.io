@@ -1,0 +1,27 @@
+title: "杨朔 · 个人简历"
+brand: "杨朔"
+intro:
+  name: "杨朔"
+  meta: "推荐系统 · 后端开发 · 北京"
+
+projects:
+  - title: "精排特征抽取算子化"
+    desc: "将 371 个特征算子化，单测覆盖率提升至 80.79%，为离在线统一奠基。"
+    detail: "projects/feature-operator.html"
+  - title: "统一推荐服务 PredictServer"
+    desc: "设计并开发统一推荐服务，5 个场景全模块接入，特征 diff <0.1%，迭代效率 +80%。"
+    detail: "projects/predict-server.html"
+  - title: "实时明文样本流与 FeatureMaker"
+    desc: "4 个场景 6 个算法团队接入，特征无需积累数据即可迭代，效率 +70%。"
+    detail: "projects/sample-stream.html"
+  - title: "成本优化"
+    desc: "性能优化、存储压缩、实验流程改造，节省核数 >4600，存储 >80T/天。"
+    detail: "projects/cost-optimization.html"
+
+contact:
+  email: "yangshuorex@foxmail.com"
+  phone: "18301520798"
+  github: "https://github.com/YoungAndSure"
+
+footer: "© 杨朔 2026"
+

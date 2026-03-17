@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>统一推荐服务 PredictServer · 杨朔</title>
+    <link rel="icon" type="image/x-icon" href="../static/assets/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../static/css/site.css" />
+    <style>
+        .detail-wrap { width: min(720px, calc(100% - 32px)); margin: 0 auto; padding: 80px 0 48px; }
+        .detail-back { display: inline-block; margin-bottom: 24px; color: var(--muted); font-size: 14px; text-decoration: none; }
+        .detail-back:hover { color: var(--accent); }
+        .detail h1 { margin: 0 0 24px; font-size: 22px; font-weight: 600; }
+        .detail .fig { margin: 20px 0; padding: 24px; background: var(--subtle); border-radius: 8px; border: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px; }
+        .detail h2 { margin: 24px 0 10px; font-size: 16px; font-weight: 600; }
+        .detail p, .detail li { font-size: 14px; line-height: 1.75; color: var(--fg); }
+        .detail ul { padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="nav__inner">
+            <a class="brand" href="../index.html">杨朔</a>
+            <nav class="nav__links">
+                <a href="../index.html#about">自我介绍</a>
+                <a href="../index.html#work">工作经历</a>
+                <a href="../index.html#projects">项目经历</a>
+            </nav>
+        </div>
+    </header>
+    <main class="detail-wrap">
+        <a class="detail-back" href="../index.html#projects">← 返回项目经历</a>
+        <article class="detail">
+            <h1>统一推荐服务 PredictServer 设计与开发</h1>
+
+            <h2>背景</h2>
+            <p>推荐系统从召回到混排，各模块各自访问画像和索引拿明文数据、各自做特征，离线却复用一套样本流数据，导致模块间、离在线特征 diff 率最高达 2%+；特征迭代效率低，在模块间迁移特征靠拷贝代码，极易出错。通过设计并开发统一推荐服务 PredictServer 解决以上问题。</p>
+            <figure class="fig">（此处可放置 PredictServer 架构图）</figure>
+
+            <h2>工作内容</h2>
+            <ul>
+                <li>设计并开发统一推荐服务 PredictServer，推动 <strong>5 个推荐场景</strong> 全模块接入。</li>
+                <li>明文获取封装：通过配置增删画像、索引字段。</li>
+                <li>特征抽取封装：开发算子并通过配置上下线特征，对不同请求支持不同抽取调用。</li>
+                <li>打分封装：支持内部自研预测服务与 TF Serving，按请求指定打分服务。</li>
+                <li>增设画像 cache、索引 cache，保证一刷请求过程中样本数据一致性；预取提升画像获取效率，appending cache 解决预取与召回请求碰撞。</li>
+            </ul>
+
+            <h2>收益</h2>
+            <ul>
+                <li>全场景特征 diff <strong>&lt;0.1%</strong>。</li>
+                <li>样本字段、特征算子一次开发、全场景复用，通过配置快速上下线特征，特征迭代效率提升 <strong>80%</strong>。</li>
+            </ul>
+        </article>
+    </main>
+    <script>try{var t=localStorage.getItem('ys_theme');if(t==='dark')document.body.dataset.theme='dark';}catch(_){}</script>
+</body>
+</html>

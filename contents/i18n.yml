@@ -1,0 +1,31 @@
+# 界面文案：中文 / 英文
+
+zh:
+  nav_about: "自我介绍"
+  nav_work: "工作经历"
+  nav_projects: "项目经历"
+  section_about: "自我介绍"
+  section_work: "工作经历"
+  section_projects: "项目经历"
+  section_contact: "联系方式"
+  theme_dark: "深色"
+  theme_light: "浅色"
+  footer: "© 杨朔 2026"
+  contact_email: "邮箱"
+  contact_phone: "电话"
+  contact_github: "GitHub"
+
+en:
+  nav_about: "About"
+  nav_work: "Work"
+  nav_projects: "Projects"
+  section_about: "About"
+  section_work: "Work Experience"
+  section_projects: "Projects"
+  section_contact: "Contact"
+  theme_dark: "Dark"
+  theme_light: "Light"
+  footer: "© Yang Shuo 2026"
+  contact_email: "Email"
+  contact_phone: "Phone"
+  contact_github: "GitHub"

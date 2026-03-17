@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>实时明文样本流与 FeatureMaker · 杨朔</title>
+    <link rel="icon" type="image/x-icon" href="../static/assets/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../static/css/site.css" />
+    <style>
+        .detail-wrap { width: min(720px, calc(100% - 32px)); margin: 0 auto; padding: 80px 0 48px; }
+        .detail-back { display: inline-block; margin-bottom: 24px; color: var(--muted); font-size: 14px; text-decoration: none; }
+        .detail-back:hover { color: var(--accent); }
+        .detail h1 { margin: 0 0 24px; font-size: 22px; font-weight: 600; }
+        .detail .fig { margin: 20px 0; padding: 24px; background: var(--subtle); border-radius: 8px; border: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 14px; }
+        .detail h2 { margin: 24px 0 10px; font-size: 16px; font-weight: 600; }
+        .detail p, .detail li { font-size: 14px; line-height: 1.75; color: var(--fg); }
+        .detail ul { padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="nav__inner">
+            <a class="brand" href="../index.html">杨朔</a>
+            <nav class="nav__links">
+                <a href="../index.html#about">自我介绍</a>
+                <a href="../index.html#work">工作经历</a>
+                <a href="../index.html#projects">项目经历</a>
+            </nav>
+        </div>
+    </header>
+    <main class="detail-wrap">
+        <a class="detail-back" href="../index.html#projects">← 返回项目经历</a>
+        <article class="detail">
+            <h1>实时明文样本流与 FeatureMaker</h1>
+
+            <h2>背景</h2>
+            <p>原方案为精排抽取特征后上报 Kafka，离线 Flink join 用户行为后与抽取后特征拼接输出样本。导致：特征迭代效率低、无法回溯特征，新增特征需上线后等待约 1 个月积累数据；在线服务承载基线与实验的特征抽取，耗时高影响稳定性；密文样本流导致特征问题难排查。通过设计并开发实时明文样本流解决以上问题。</p>
+            <figure class="fig">（此处可放置样本流架构图）</figure>
+
+            <h2>工作内容</h2>
+            <ul>
+                <li>设计并开发实时明文样本流，推动 <strong>4 个场景 6 个算法团队</strong> 接入。</li>
+                <li>在线 PredictServer 上报明文画像、索引到 kv 存储；离线 Flink join 行为数据后与明文画像、索引拼接，生成明文样本。</li>
+                <li>设计并开发特征制作服务 FeatureMaker：支持通过配置增删特征抽取任务、输出内部自研格式或其他格式样本，支持合并相同抽取逻辑以节省计算，满足 6 个算法团队需求。</li>
+                <li>设计并实现离线回溯模块，复用在线抽取库，保证离在线特征抽取一致性。</li>
+            </ul>
+
+            <h2>收益</h2>
+            <ul>
+                <li>新增、修改特征无需积累数据，特征迭代效率提升 <strong>70%</strong>。</li>
+                <li>离线落地 6 个月明文样本，可供数据分析与问题排查。</li>
+            </ul>
+        </article>
+    </main>
+    <script>try{var t=localStorage.getItem('ys_theme');if(t==='dark')document.body.dataset.theme='dark';}catch(_){}</script>
+</body>
+</html>
